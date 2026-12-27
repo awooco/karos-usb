@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+
+MAIN_MIRROR="http://deb.debian.org/debian"
+SEC_MIRROR="http://security.debian.org/debian-security"
+
+lb config noauto \
+    --distribution testing \
+    --mirror-bootstrap "$MAIN_MIRROR" \
+    --mirror-chroot "$MAIN_MIRROR" \
+    --mirror-chroot-security "$SEC_MIRROR" \
+    --mirror-binary "$MAIN_MIRROR" \
+    --mirror-binary-security "$SEC_MIRROR" \
+    --debian-installer none \
+    --apt-recommends false \
+    --debootstrap-options "--include=ca-certificates" \
+    --bootloaders "grub-efi" \
+    --iso-volume "DEBIAN_LIVE" \
+    --architectures amd64 \
+    "${@}"
