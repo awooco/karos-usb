@@ -6,6 +6,8 @@ SEC_MIRROR="http://security.debian.org/debian-security"
 
 lb config noauto \
     --distribution testing \
+    --archive-areas "main contrib non-free non-free-firmware" \
+    --parent-archive-areas "main contrib non-free non-free-firmware" \
     --mirror-bootstrap "$MAIN_MIRROR" \
     --mirror-chroot "$MAIN_MIRROR" \
     --mirror-chroot-security "$SEC_MIRROR" \
@@ -16,5 +18,7 @@ lb config noauto \
     --debootstrap-options "--include=ca-certificates" \
     --bootloaders "grub-efi" \
     --iso-volume "DEBIAN_LIVE" \
+    --chroot-packages "libc6:i386" \
+	--bootappend-live "boot=live components persistence" \
     --architectures amd64 \
     "${@}"

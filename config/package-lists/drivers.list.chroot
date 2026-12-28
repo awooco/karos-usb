@@ -1,0 +1,15 @@
+# Networking and wifi drivers
+network-manager
+wpasupplicant
+rfkill
+
+# Broadcom proprietary driver (builds against kernel headers)
+linux-headers-amd64
+broadcom-sta-dkms
+
+# Firmware for Intel, Atheros, Realtek, & general hardware
+firmware-linux
+firmware-linux-nonfree
+firmware-iwlwifi
+firmware-atheros
+firmware-realtek

@@ -27,3 +27,10 @@ does not have an gui
 runs everywhere that has no hard drive
 
 might can run on network boot lol
+
+# drivers credits
+this includes the broadcom-firmware and broadcom-sta drivers
+
+please be aware this will include non free drivers
+
+(please dont sue me)
